@@ -1,44 +1,40 @@
 {
   "$schema": "https://auragrid.io/schemas/app.manifest.schema.json",
   "appId": "old-rag",
-  "name": "Old-RAG - Sovereign Local Outlook & Filesystem Hybrid RAG",
+  "name": "OldRAG - Sovereign Local Outlook & Filesystem Hybrid RAG",
   "version": "0.1.0",
-  "description": "Zero-admin sovereign local Outlook and filesystem hybrid RAG engine with PyWebView desktop UI and MCP server",
-  "websiteUrl": "https://auracoredynamics.com/aurasprout/catalog/",
+  "description": "Zero-admin sovereign local Outlook and filesystem hybrid RAG engine",
   "services": [
     {
       "masId": "old-rag-service",
-      "displayName": "Old-RAG Engine",
+      "displayName": "OldRAG Hybrid RAG Service",
       "mode": "LocalOnly",
       "runtime": "Python",
       "pythonConfig": {
+        "scriptPath": "src/old_rag/cli.py",
         "pythonExecutable": "python",
-        "arguments": "-m old_rag.cli run"
+        "arguments": "-m old_rag.cli",
+        "managedVenv": "old-rag",
+        "managedVenvName": "old-rag"
       }
     }
   ],
   "guiEntryPoints": [
     {
-      "name": "desktop-ui",
+      "name": "old-rag",
       "context": "Python",
-      "entryCommand": "-m old_rag.cli run --ui",
-      "description": "Launch Old-RAG sovereign desktop workbench"
+      "entryCommand": "python -m old_rag.cli",
+      "description": "Launch OldRAG CLI / UI"
     }
   ],
   "distribution": {
-    "channels": [
-      "stable"
-    ],
-    "entrypointCommand": "-m old_rag.cli run --ui",
+    "channels": ["stable"],
+    "entrypointCommand": "python -m old_rag.cli",
+    "managedVenvName": "old-rag",
+    "compatibleMvenvs": ["old-rag"],
+    "mvenvVersion": "1.0.0",
     "createDesktopShortcut": true,
     "createLaunchers": true,
-    "tags": [
-      "old-rag",
-      "rag",
-      "search",
-      "outlook",
-      "mcp"
-    ]
+    "tags": ["rag", "outlook", "lancedb", "mcp", "sovereign"]
   }
 }
-
